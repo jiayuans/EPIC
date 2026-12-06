@@ -36,7 +36,7 @@ cp1.sd <- 1
 
 ### PE association parameters (simulation naming convention)
 ### ga0: random intercept; ga1-ga3: random slopes; ga4-ga5: change points
-ga0 <- 0.15
+ga0 <- 0.20
 ga1 <- 0.10
 ga2 <- 0.15
 ga3 <- -0.10
