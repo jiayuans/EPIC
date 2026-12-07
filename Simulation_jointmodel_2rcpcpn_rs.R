@@ -33,9 +33,9 @@ if (length(args) != 1L || is.na(suppressWarnings(as.integer(args[1])))) {
 num <- as.integer(args[1])
 if (num < 0L || num > 199L) stop("Replicate index must be between 0 and 199")
 
-X <- as.matrix(read.csv(paste0("X_data_2rcpc_rs.",num,".csv")))
-Y <- as.matrix(read.csv(paste0("Y_data_2rcpc_rs.",num,".csv")))
-simdat.pe00 <- as.data.frame(read.csv(paste0("sim.pe_data_2rcpc_rs.",num,".csv")))
+X <- as.matrix(read.csv(paste0("X_data_2rcpc_rs1.",num,".csv")))
+Y <- as.matrix(read.csv(paste0("Y_data_2rcpc_rs1.",num,".csv")))
+simdat.pe00 <- as.data.frame(read.csv(paste0("sim.pe_data_2rcpc_rs1.",num,".csv")))
 #############################################################
 
 tt<-tt-0.25
@@ -134,12 +134,12 @@ model {
 	      c[k] ~ dnorm(0,0.01)	
 	}
   ## prior distributions
-	u.tau ~ dgamma(0.01,0.01)
+	u.tau ~ dgamma(3, 0.27)
   u.tau1 ~ dgamma(0.01,0.01)
   u.tau2 ~ dgamma(0.01,0.01)
   u.tau3 ~ dgamma(0.01,0.01)
 	cp1.mu ~ dnorm(0,0.01)
-	cp1.tau ~ dgamma(1,1) # dgamma(0.01,0.01)
+	cp1.tau ~ dgamma(3,2) # dgamma(0.01,0.01)
 	cp1.tau.inv <- 1/cp1.tau  ## variance 
 	B1 <-c[1]-c[2]-c[3]
   B2 <-c[1]+c[2]-c[3]
@@ -156,11 +156,11 @@ model {
   b0 ~ dnorm(0,0.01)	
   b ~ dnorm(0,0.01)		
 	ga ~ dnorm(0,0.1)
-	ga1 ~ dnorm(0,0.1)
-	ga2 ~ dnorm(0,0.1)
-  ga3 ~ dnorm(0,0.1)
-  ga4 ~ dnorm(0,0.1)
-  ga5 ~ dnorm(0,0.1)
+	ga1 ~ dnorm(0,1)
+	ga2 ~ dnorm(0,1)
+  ga3 ~ dnorm(0,1)
+  ga4 ~ dnorm(0,1)
+  ga5 ~ dnorm(0,1)
 	w.tau ~ dgamma(3, 0.12)
 	w.tau.inv <- 1/w.tau  ## variance 
 }"
@@ -169,15 +169,15 @@ model {
 data <- dump.format(list(X=X, Y=Y, N=N, k.pa=k.pa, 
                          X1=X1, k.pe=k.pe, time.t0=time.t0, time.tau=time.tau, Ti=Ti)) 
 ##initial Values
-inits1 <- dump.format(list(c0=-3, c=c(0.1,0.15,0.1,-0.1), u.tau=25, u.tau1=25, u.tau2=25, u.tau3=25, cp1.mu=5, cp1.tau=1, 
+inits1 <- dump.format(list(c0=-3, c=c(0.1,0.15,0.1,-0.1), u.tau=11, u.tau1=25, u.tau2=25, u.tau3=25, cp1.mu=5, cp1.tau=1, 
                            b0=-2, b=0.2, a=1.8, w.tau=25, ga=0.3, ga1=-0.05, ga2=-0.02, ga3=0.01, ga4=0.01, ga5=0.01,
                            .RNG.name="base::Super-Duper", .RNG.seed=1))
-inits2 <- dump.format(list(c0=-3.1, c=c(0.1,0.15,0.1,-0.1)+0.01, u.tau=25, u.tau1=25, u.tau2=25, u.tau3=25, cp1.mu=5, cp1.tau=1, 
+inits2 <- dump.format(list(c0=-3.1, c=c(0.1,0.15,0.1,-0.1)+0.01, u.tau=11, u.tau1=25, u.tau2=25, u.tau3=25, cp1.mu=5, cp1.tau=1, 
                            b0=-2.1, b=0.21, a=1.81, w.tau=25, ga=0.31, ga1=-0.04, ga2=-0.019, ga3=0.02, ga4=0.02, ga5=0.02,
                            .RNG.name="base::Super-Duper", .RNG.seed=2))
 
 #### Run the model and produce plots
-res <- run.jags(model=modelrancp, burnin=10000, sample=6000, 
+res <- run.jags(model=modelrancp, burnin=20000, sample=12000, 
                 monitor=c("B1","B2","B3","cp1","cp2","c0","c","u.tau.inv","u.tau1.inv","u.tau2.inv","u.tau3.inv",
                           "b0","b","a","ga","ga1","ga2","ga3","ga4","ga5","assoc.s1","assoc.s2","assoc.s3","w.tau.inv",
                           "cp1.mu","cp1.tau.inv","cp2.temp",
@@ -187,7 +187,7 @@ res <- run.jags(model=modelrancp, burnin=10000, sample=6000,
 
 summary <- summary(res)
 result_df <- as.data.frame(summary)
-write.csv(result_df, paste0("result_2rcpcpn_rs.",num,".csv"))
+write.csv(result_df, paste0("result_2rcpcpn_rs1.",num,".csv"))
 #save(res, file=paste0("res_2rcpcpn.",num,".RData"))
 
 res_jm <- res$mcmc
@@ -463,6 +463,6 @@ print(dicwaic_df)
 
 write.csv(
   dicwaic_df,
-  paste0("dicwaic_2rcpcpn_rs.", num, ".csv"),
+  paste0("dicwaic_2rcpcpn_rs1.", num, ".csv"),
   row.names = FALSE
 )

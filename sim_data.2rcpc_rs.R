@@ -113,7 +113,7 @@ poisson.d <- function(alpha,beta,beta0,x,ga0,ga1,ga2,ga3,ga4,ga5,TTei){
 
 #######################################################
 for (r in 2:I){
-  b_0i <- rnorm(N,0,0.2)
+  b_0i <- rnorm(N,0,0.3)
   b_1i <- rnorm(N,0,0.2)
   b_2i <- rnorm(N,0,0.2)
   b_3i <- rnorm(N,0,0.2)
@@ -157,20 +157,20 @@ for (r in 2:I){
                            ga4=ga4,ga5=ga5,TTei=tt-0.25)
   
   X_df <- as.data.frame(X)
-  filename <- paste0("X_data_2rcpc_rs.",r-2,".csv")
+  filename <- paste0("X_data_2rcpc_rs1.",r-2,".csv")
   write.csv(X_df,file=filename,row.names=FALSE)
   
   Y_df <- as.data.frame(Y)
-  filename <- paste0("Y_data_2rcpc_rs.",r-2,".csv")
+  filename <- paste0("Y_data_2rcpc_rs1.",r-2,".csv")
   write.csv(Y_df,file=filename,row.names=FALSE)
   
   ## Save the true subject-specific change points for recovery analysis
   true_cp <- data.frame(id=1:N, cp1=cp_1i, cp2=cp_2i)
   write.csv(true_cp,
-            file=paste0("true_cp_2rcpc_rs.",r-2,".csv"),
+            file=paste0("true_cp_2rcpc_rs1.",r-2,".csv"),
             row.names=FALSE)
   
   simdat.pe_df <- as.data.frame(simdat.pe00)
-  filename <- paste0("sim.pe_data_2rcpc_rs.",r-2,".csv")
+  filename <- paste0("sim.pe_data_2rcpc_rs1.",r-2,".csv")
   write.csv(simdat.pe_df,file=filename,row.names=FALSE)
 }
