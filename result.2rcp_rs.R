@@ -2,13 +2,13 @@
 ## Summarize JM1 simulation results: convergence, bias, MSE, 95% CP
 ## Same approach as original JM2rcpcpn program; includes cp1 and cp2
 ###########################################################################
-setwd("/Users/Shared/Windows/UCHealth/RA/Project/EPIC-CF/Analysis_Jiayuan/EPIC_Sim_Results/JM2rcpcpn_rs_120726")
+setwd("/Users/Shared/Windows/UCHealth/RA/Project/EPIC-CF/Analysis_Jiayuan/EPIC_Sim_Results/JM2rcpcpn_rs_122126")
 
 ###########################################################################
 # 1. Read csv files
 ###########################################################################
-files <- list.files(pattern = "^result_2rcpcpn_rs\\.[0-9]+\\.csv$")
-file_id <- as.integer(sub("^result_2rcpcpn_rs\\.([0-9]+)\\.csv$", "\\1", files))
+files <- list.files(pattern = "^result_2rcpcpn_rs1\\.[0-9]+\\.csv$")
+file_id <- as.integer(sub("^result_2rcpcpn_rs1\\.([0-9]+)\\.csv$", "\\1", files))
 files <- files[order(file_id)]
 file_id <- sort(file_id)
 stopifnot(length(files) > 0)
